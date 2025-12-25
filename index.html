@@ -1,0 +1,2166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#BD988D">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="description" content="Hábitos Positivos - Pequeños hábitos. Grandes cambios.">
+  <title>Hábitos Positivos</title>
+  
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='48' fill='%23BD988D' /><text x='50' y='70' font-family='serif' font-size='40' text-anchor='middle' fill='white'>HP</text></svg>">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  
+  <!-- Howler.js para sonidos de alarma -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/howler/2.2.3/howler.min.js"></script>
+
+  <style>
+    :root {
+      /* Paleta Manual de Marca */
+      --color-primary: #BD988D;       /* Rose Gold Principal */
+      --color-primary-dark: #6D483E;  /* Cobre Profundo */
+      --color-primary-medium: #A1776A;/* Rose Gold Medio */
+      --color-primary-light: #E2C3BA; /* Rose Gold Luz */
+      
+      --bg-body: #F1F0EF;             /* Blanco Cálido */
+      --bg-surface: #FFFFFF;          /* Blanco puro */
+      --bg-soft: #F6EAE7;             /* Blush Mist */
+      
+      --text-main: #0C1014;           /* Antracita */
+      --text-muted: #6B6461;          /* Gris cálido */
+      --text-light: #F1F0EF;          /* Blanco Cálido */
+      
+      --border-color: #E7E1DF;        /* Gris línea */
+      
+      --success: #6D9C7A;             /* Verde suave (asumido) */
+      
+      /* Tipografías Manual de Marca */
+      --font-display: 'Cormorant Garamond', serif;
+      --font-body: 'Inter', sans-serif;
+      
+      /* Espaciado */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      
+      /* Bordes */
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      
+      /* Sombras */
+      --shadow-soft: 0 4px 20px rgba(109, 72, 62, 0.08);
+      --shadow-lg: 0 8px 24px rgba(189, 152, 141, 0.15);
+      
+      --transition: 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    * { 
+      box-sizing: border-box; 
+      margin: 0; 
+      padding: 0; 
+    }
+    
+    html {
+      font-size: 16px;
+      -webkit-tap-highlight-color: transparent;
+    }
+    
+    body {
+      font-family: var(--font-body);
+      color: var(--text-main);
+      background-color: var(--bg-body);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+
+    /* TIPOGRAFÍA - Manual de Marca */
+    h1, h2, h3, h4 {
+      font-family: var(--font-display);
+      color: var(--color-primary-dark);
+      font-weight: 600;
+      line-height: 1.1;
+    }
+
+    h1 { 
+      font-size: 2.5rem; /* 40px aprox, responsive */ 
+      line-height: 1.15;
+      margin-bottom: 0.5rem;
+    }
+    
+    h2 { 
+      font-size: 2rem; /* 32px */
+      line-height: 1.2;
+      margin-bottom: var(--space-md); 
+    }
+    
+    h3 { 
+      font-size: 1.5rem; /* 24px */
+      line-height: 1.2;
+    }
+    
+    p { 
+      color: var(--text-muted); 
+      font-size: 1.0625rem; /* 17px - crítico para iOS */
+      font-weight: 400;
+      line-height: 1.5;
+    }
+
+    .caption { 
+      font-size: 0.875rem; /* 14px */
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 20px 16px 100px 16px;
+      min-height: 100vh;
+    }
+
+    /* BOTONES - Áreas táctiles óptimas */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 52px;
+      padding: 14px 24px;
+      font-family: var(--font-body);
+      font-size: 1rem; /* 16px */
+      font-weight: 600;
+      border-radius: var(--radius-md);
+      border: none;
+      cursor: pointer;
+      transition: var(--transition);
+      -webkit-tap-highlight-color: rgba(189, 152, 141, 0.1);
+    }
+
+    .btn-primary {
+      background: var(--color-primary-dark);
+      color: var(--text-light);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
+      opacity: 0.9;
+    }
+
+    .btn-secondary {
+      background: transparent;
+      border: 1px solid var(--color-primary);
+      color: var(--color-primary-dark);
+    }
+
+    .btn-secondary:active {
+      background: var(--bg-soft);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-muted);
+      box-shadow: none;
+    }
+
+    .btn-ghost:active {
+      background: rgba(189, 152, 141, 0.05);
+    }
+
+    .btn-full { width: 100%; }
+    
+    .btn-icon-only {
+      min-width: 52px;
+      padding: 14px;
+    }
+
+    /* CARDS */
+    .card {
+      background: var(--bg-surface);
+      border-radius: var(--radius-md);
+      padding: var(--space-lg);
+      margin-bottom: var(--space-md);
+      box-shadow: var(--shadow-soft);
+      border: 1px solid rgba(255,255,255,0.5);
+    }
+
+    .card-highlight {
+      background: var(--bg-soft);
+      border: 1px solid var(--color-primary-light);
+    }
+
+    /* INPUTS - 17px para evitar zoom iOS */
+    .input-group {
+      margin-bottom: 20px;
+    }
+
+    .input-label {
+      display: block;
+      font-size: 0.9375rem; /* 15px */
+      font-weight: 600;
+      color: var(--color-primary-dark);
+      margin-bottom: 8px;
+    }
+
+    .input {
+      width: 100%;
+      padding: 14px;
+      font-size: 1.0625rem; /* 17px - CRÍTICO */
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      background: var(--bg-surface);
+      font-family: var(--font-body);
+      color: var(--text-main);
+      transition: var(--transition);
+    }
+
+    .input:focus {
+      outline: none;
+      border-color: var(--color-primary);
+      box-shadow: 0 0 0 3px rgba(189, 152, 141, 0.1);
+    }
+
+    .textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    /* SISTEMA DE PROGRESO */
+    .progress-bar-container {
+      margin: 16px 0;
+    }
+
+    .progress-info {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .progress-text {
+      font-size: 0.9375rem; /* 15px */
+      font-weight: 600;
+      color: var(--color-primary-dark);
+    }
+
+    .progress-percentage {
+      font-size: 0.9375rem;
+      font-weight: 700;
+      color: var(--color-primary-dark);
+    }
+
+    .progress-bar {
+      height: 8px;
+      background: var(--border-color);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--color-primary-medium), var(--color-primary-light));
+      transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+      border-radius: 8px;
+    }
+
+    /* TAREAS - Áreas táctiles grandes */
+    .task-item {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      min-height: 56px;
+      padding: 12px 16px;
+      background: var(--bg-surface);
+      border-radius: var(--radius-sm);
+      margin-bottom: 8px;
+      cursor: pointer;
+      transition: var(--transition);
+      border: 1px solid transparent;
+      -webkit-tap-highlight-color: rgba(189, 152, 141, 0.05);
+    }
+
+    .task-item:active {
+      background: var(--bg-soft);
+      border-color: var(--color-primary-light);
+    }
+
+    .task-checkbox {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      border: 1.5px solid var(--color-primary);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition);
+      color: var(--bg-surface);
+    }
+
+    .task-checkbox.checked {
+      background: var(--color-primary);
+      border-color: var(--color-primary);
+    }
+
+    .task-checkbox.checked::after {
+      content: '✓';
+      color: white;
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    .task-title {
+      flex: 1;
+      font-size: 1rem; /* 16px */
+      font-weight: 500;
+      color: var(--text-main);
+    }
+
+    .task-item.completed .task-title {
+      text-decoration: line-through;
+      color: var(--text-muted);
+      opacity: 0.7;
+    }
+
+    /* NAVEGACIÓN BOTTOM */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(241, 240, 239, 0.95);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border-color);
+      display: flex;
+      justify-content: space-around;
+      padding: 12px 16px;
+      padding-bottom: max(12px, env(safe-area-inset-bottom));
+      z-index: 1000;
+      box-shadow: 0 -2px 10px rgba(109, 72, 62, 0.05);
+    }
+
+    .nav-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      padding: 8px 12px;
+      min-width: 64px;
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: var(--transition);
+      -webkit-tap-highlight-color: transparent;
+      font-family: var(--font-body);
+    }
+
+    .nav-btn.active {
+      color: var(--color-primary-dark);
+    }
+
+    .nav-icon {
+      font-size: 24px;
+      line-height: 1;
+    }
+
+    .nav-label {
+      font-size: 0.6875rem; /* 11px */
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .nav-btn-add {
+      background: var(--color-primary-dark);
+      color: white;
+      border-radius: 50%;
+      width: 56px;
+      height: 56px;
+      margin-top: -24px;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+    }
+
+    .nav-btn-add:active {
+      transform: scale(0.95);
+    }
+
+    /* ESTADO VACÍO */
+    .empty-state {
+      text-align: center;
+      padding: 60px 20px;
+    }
+
+    .empty-icon {
+      font-size: 80px;
+      margin-bottom: 24px;
+      opacity: 0.3;
+      filter: grayscale(0.3);
+    }
+
+    .empty-state h2 {
+      font-size: 1.75rem; /* 28px */
+      margin-bottom: 12px;
+      color: var(--color-primary-dark);
+    }
+
+    .empty-state p {
+      font-size: 1.0625rem; /* 17px */
+      margin-bottom: 32px;
+      color: var(--text-muted);
+      max-width: 320px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* TOAST NOTIFICATIONS */
+    .toast {
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-100px);
+      background: var(--color-primary-dark);
+      color: white;
+      padding: 16px 24px;
+      border-radius: var(--radius-md);
+      font-size: 0.9375rem; /* 15px */
+      font-weight: 500;
+      z-index: 2000;
+      opacity: 0;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: var(--shadow-lg);
+      max-width: 90%;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .toast.success {
+      background: var(--success);
+    }
+
+    /* ONBOARDING */
+    .onboarding {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 40px 20px;
+      text-align: center;
+      background: linear-gradient(180deg, var(--bg-body) 0%, var(--bg-soft) 100%);
+    }
+
+    .onboarding-icon {
+      font-size: 80px;
+      margin-bottom: 32px;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .onboarding h1 {
+      font-size: 2.25rem; /* 36px */
+      margin-bottom: 16px;
+      color: var(--color-primary-dark);
+    }
+
+    .onboarding p {
+      font-size: 1.125rem; /* 18px */
+      margin-bottom: 40px;
+      max-width: 320px;
+      line-height: 1.6;
+    }
+
+    .onboarding .tagline {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--color-primary);
+      margin-top: 24px;
+      letter-spacing: 0.02em;
+    }
+
+    .onboarding-steps {
+      display: flex;
+      gap: 8px;
+      margin-top: 32px;
+    }
+
+    .step-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--border-color);
+      transition: var(--transition);
+    }
+
+    .step-dot.active {
+      background: var(--color-primary);
+      width: 24px;
+      border-radius: 4px;
+    }
+
+    /* MODAL */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(12, 16, 20, 0.5);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1500;
+      padding: 20px;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--bg-surface);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      max-width: 400px;
+      width: 100%;
+      max-height: 80vh;
+      overflow-y: auto;
+      box-shadow: 0 20px 60px rgba(109, 72, 62, 0.25);
+    }
+
+    .modal h3 {
+      margin-bottom: 16px;
+    }
+
+    /* ANIMACIONES DE CELEBRACIÓN */
+    @keyframes confetti {
+      0% { transform: translateY(0) rotate(0); opacity: 1; }
+      100% { transform: translateY(-100px) rotate(720deg); opacity: 0; }
+    }
+
+    .confetti-particle {
+      position: fixed;
+      width: 8px;
+      height: 8px;
+      background: var(--color-primary);
+      border-radius: 50%;
+      pointer-events: none;
+      animation: confetti 1s ease-out forwards;
+      z-index: 1999;
+    }
+
+    @keyframes checkmark {
+      0% { transform: scale(0.8); }
+      50% { transform: scale(1.1); }
+      100% { transform: scale(1); }
+    }
+
+    .task-checkbox.checked {
+      animation: checkmark 0.3s ease;
+    }
+
+    /* STATS */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .stat-card {
+      background: var(--bg-surface);
+      padding: 16px 8px;
+      border-radius: var(--radius-md);
+      text-align: center;
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .stat-value {
+      font-family: var(--font-display);
+      font-size: 1.8rem; /* 28-30px */
+      color: var(--color-primary-dark);
+      font-weight: 700;
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+
+    .stat-label {
+      font-size: 0.75rem; /* 12px */
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+
+    /* TIMER DE SUBTAREAS */
+    .task-timer {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      margin-left: auto;
+      flex-shrink: 0;
+    }
+
+    .task-timer.active {
+      color: var(--color-primary-dark);
+      font-weight: 600;
+    }
+
+    .task-timer.completed {
+      color: var(--success);
+    }
+
+    .time-selector {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+
+    .time-btn {
+      padding: 8px 16px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-surface);
+      border-radius: 8px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-main);
+      cursor: pointer;
+      transition: var(--transition);
+      font-family: var(--font-body);
+    }
+
+    .time-btn.selected {
+      background: var(--color-primary-dark);
+      color: white;
+      border-color: var(--color-primary-dark);
+    }
+
+    .time-btn:active {
+      transform: scale(0.95);
+    }
+
+    /* TIMER MODAL */
+    .timer-modal {
+      text-align: center;
+      padding: 32px 24px;
+    }
+
+    .timer-display {
+      font-family: var(--font-display);
+      font-size: 5rem;
+      font-weight: 700;
+      color: var(--color-primary-dark);
+      margin: 32px 0;
+      line-height: 1;
+      letter-spacing: 0.05em;
+    }
+
+    .timer-display.warning {
+      color: #d97706;
+      animation: pulse 1s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.7; }
+    }
+
+    .timer-task-name {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-bottom: 8px;
+    }
+
+    .timer-subtitle {
+      font-size: 0.9375rem;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    .timer-controls {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      margin-top: 32px;
+      flex-wrap: wrap;
+    }
+
+    .timer-controls .btn {
+      min-width: 120px;
+    }
+
+    .time-selection-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 24px 0;
+    }
+
+    .time-option {
+      padding: 24px 16px;
+      border: 2px solid var(--border-color);
+      background: var(--bg-surface);
+      border-radius: var(--radius-md);
+      font-size: 1.125rem;
+      font-weight: 600;
+      color: var(--text-main);
+      cursor: pointer;
+      transition: var(--transition);
+      font-family: var(--font-body);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .time-option:active {
+      transform: scale(0.97);
+    }
+
+    .time-option.selected {
+      background: var(--color-primary-dark);
+      color: white;
+      border-color: var(--color-primary-dark);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .time-option-number {
+      font-size: 2rem;
+      font-family: var(--font-display);
+      line-height: 1;
+    }
+
+    .time-option-label {
+      font-size: 0.875rem;
+      opacity: 0.9;
+    }
+
+    /* PDF EXPORT */
+    .pdf-preview {
+      max-height: 400px;
+      overflow-y: auto;
+      margin: 16px 0;
+      padding: 16px;
+      background: var(--bg-soft);
+      border-radius: var(--radius-sm);
+      font-size: 0.875rem;
+    }
+
+    .pdf-preview h4 {
+      font-size: 1rem;
+      margin-bottom: 8px;
+      color: var(--color-primary-dark);
+    }
+
+    .pdf-preview ul {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .pdf-preview li {
+      padding: 4px 0;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    /* UTILITIES */
+    .hidden { display: none !important; }
+    .mb-1 { margin-bottom: 8px; }
+    .mb-2 { margin-bottom: 16px; }
+    .mb-3 { margin-bottom: 24px; }
+    .mb-4 { margin-bottom: 32px; }
+    .mt-2 { margin-top: 16px; }
+    .mt-3 { margin-top: 24px; }
+    .text-center { text-align: center; }
+    
+    /* BRAND HEADER */
+    .brand-header {
+      text-align: center;
+      padding: var(--space-lg) 0;
+    }
+
+    .brand-logo {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.75rem;
+      color: var(--color-primary-dark);
+      letter-spacing: 0.02em;
+      margin-bottom: 4px;
+    }
+
+    .brand-tagline {
+      font-family: var(--font-body);
+      font-size: 0.8125rem; /* 13px */
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    /* TOP BRAND BAR */
+    .top-brand-bar {
+      position: sticky;
+      top: 0;
+      left: 0;
+      right: 0;
+      background: rgba(241, 240, 239, 0.98);
+      backdrop-filter: blur(10px);
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border-color);
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .top-brand-name {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--color-primary-dark);
+      letter-spacing: 0.01em;
+    }
+
+    .top-brand-by {
+      font-family: var(--font-body);
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .top-brand-by span {
+      color: var(--color-primary);
+      font-weight: 600;
+    }
+
+    /* COMPLETED GOALS */
+    .completed-goal-card {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 16px;
+      background: var(--bg-soft);
+      border-radius: var(--radius-md);
+      margin-bottom: 12px;
+      border: 1px solid var(--color-primary-light);
+    }
+
+    .completed-icon {
+      font-size: 32px;
+      flex-shrink: 0;
+    }
+
+    .completed-content {
+      flex: 1;
+    }
+
+    .completed-content h3 {
+      font-size: 1.125rem;
+      margin-bottom: 4px;
+    }
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+  
+  <!-- Toast Container -->
+  <div id="toast" class="toast"></div>
+  
+  <!-- Modal -->
+  <div id="modalOverlay" class="modal-overlay" onclick="if(event.target === this) App.closeModal()">
+    <div class="modal" id="modalContent"></div>
+  </div>
+
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+  <script>
+    // ========================================
+    // STORAGE
+    // ========================================
+    const Storage = {
+      load() {
+        const saved = localStorage.getItem('habitos_positivos_data');
+        return saved ? JSON.parse(saved) : {
+          onboarded: false,
+          goals: [],
+          stats: {
+            goalsCompleted: 0,
+            tasksCompleted: 0,
+            streakDays: 0,
+            totalTimeSpent: 0
+          }
+        };
+      },
+      
+      save(data) {
+        localStorage.setItem('habitos_positivos_data', JSON.stringify(data));
+      }
+    };
+
+    // ========================================
+    // UTILS
+    // ========================================
+    const Utils = {
+      generateId() {
+        return Date.now().toString(36) + Math.random().toString(36).substr(2);
+      },
+      
+      showToast(message, type = 'success') {
+        const toast = document.getElementById('toast');
+        toast.textContent = message;
+        toast.className = `toast ${type}`;
+        
+        setTimeout(() => toast.classList.add('show'), 10);
+        
+        setTimeout(() => {
+          toast.classList.remove('show');
+        }, 3000);
+      },
+      
+      createConfetti(x, y) {
+        const colors = ['#BD988D', '#A1776A', '#E2C3BA'];
+        for (let i = 0; i < 8; i++) {
+          const particle = document.createElement('div');
+          particle.className = 'confetti-particle';
+          particle.style.left = x + 'px';
+          particle.style.top = y + 'px';
+          particle.style.background = colors[i % colors.length];
+          document.body.appendChild(particle);
+          
+          setTimeout(() => particle.remove(), 1000);
+        }
+      },
+      
+      vibrate(duration = 50) {
+        if ('vibrate' in navigator) {
+          navigator.vibrate(duration);
+        }
+      },
+      
+      calculateProgress(goal) {
+        if (!goal.subtasks || goal.subtasks.length === 0) return 0;
+        const completed = goal.subtasks.filter(t => t.completed).length;
+        return Math.round((completed / goal.subtasks.length) * 100);
+      },
+      
+      getMotivationalMessage(percentage) {
+        if (percentage === 0) return "Empezá hoy, avanzá todos los días";
+        if (percentage < 30) return "Buen comienzo, seguí así";
+        if (percentage < 60) return "Constancia que genera cambio";
+        if (percentage < 100) return "Casi llegás, un paso más";
+        return "¡Lo lograste! Celebrá tu avance";
+      },
+      
+      formatTime(seconds) {
+        const mins = Math.floor(seconds / 60);
+        const secs = seconds % 60;
+        return `${mins}:${secs.toString().padStart(2, '0')}`;
+      }
+    };
+
+    // ========================================
+    // SISTEMA DE ALARMA GLOBAL
+    // ========================================
+    function playAlarmSound() {
+      // Intentar con Web Audio API (más compatible)
+      try {
+        const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+        
+        // Crear 3 beeps
+        for (let i = 0; i < 3; i++) {
+          setTimeout(() => {
+            const oscillator = audioContext.createOscillator();
+            const gainNode = audioContext.createGain();
+            
+            oscillator.connect(gainNode);
+            gainNode.connect(audioContext.destination);
+            
+            oscillator.frequency.value = 880; // A5 - tono más alto y audible
+            oscillator.type = 'square'; // Onda cuadrada - más llamativa
+            
+            gainNode.gain.setValueAtTime(0.6, audioContext.currentTime);
+            gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.4);
+            
+            oscillator.start(audioContext.currentTime);
+            oscillator.stop(audioContext.currentTime + 0.4);
+          }, i * 500);
+        }
+      } catch (e) {
+        console.error('Error con alarma:', e);
+      }
+      
+      // Vibración fuerte
+      if (navigator.vibrate) {
+        navigator.vibrate([300, 100, 300, 100, 300]);
+      }
+    }
+
+    // ========================================
+    // APP PRINCIPAL
+    // ========================================
+    const App = {
+      data: Storage.load(),
+      currentView: 'home',
+      editingGoalId: null,
+      activeTimer: null,
+      timerInterval: null,
+      currentTimerTask: null,
+      
+      init() {
+        if (!this.data.onboarded) {
+          this.renderOnboarding(0);
+        } else {
+          this.render();
+        }
+      },
+      
+      // ========================================
+      // ONBOARDING
+      // ========================================
+      renderOnboarding(step) {
+        const app = document.getElementById('app');
+        
+        if (step === 0) {
+          app.innerHTML = `
+            <div class="onboarding">
+              <div class="onboarding-icon">✨</div>
+              <h1>Hábitos Positivos</h1>
+              <p class="tagline">Pequeños hábitos. Grandes cambios.</p>
+              <p style="margin-top: 24px;">Convertí tus intenciones en acción con hábitos simples que sostienen tu calma y tu avance</p>
+              <button class="btn btn-primary btn-full" onclick="App.renderOnboarding(1)" style="max-width: 280px; margin-top: 32px;">
+                Empezar hoy
+              </button>
+              <div class="onboarding-steps">
+                <div class="step-dot active"></div>
+                <div class="step-dot"></div>
+                <div class="step-dot"></div>
+              </div>
+            </div>
+          `;
+        } else if (step === 1) {
+          app.innerHTML = `
+            <div class="onboarding">
+              <div class="onboarding-icon">🎯</div>
+              <h1>Claridad</h1>
+              <p>Definí tu objetivo y dividilo en pasos pequeños y alcanzables. Sin perfeccionismo, solo progreso real.</p>
+              <button class="btn btn-primary btn-full" onclick="App.renderOnboarding(2)" style="max-width: 280px;">
+                Siguiente
+              </button>
+              <div class="onboarding-steps">
+                <div class="step-dot"></div>
+                <div class="step-dot active"></div>
+                <div class="step-dot"></div>
+              </div>
+            </div>
+          `;
+        } else if (step === 2) {
+          app.innerHTML = `
+            <div class="onboarding">
+              <div class="onboarding-icon">📝</div>
+              <h1>Constancia</h1>
+              <p>Avanzá de a un paso por vez. Cada pequeño hábito te acerca a tu meta sin ansiedad ni presión.</p>
+              <button class="btn btn-primary btn-full" onclick="App.completeOnboarding()" style="max-width: 280px;">
+                Crear mi rutina
+              </button>
+              <div class="onboarding-steps">
+                <div class="step-dot"></div>
+                <div class="step-dot"></div>
+                <div class="step-dot active"></div>
+              </div>
+            </div>
+          `;
+        }
+      },
+      
+      completeOnboarding() {
+        this.data.onboarded = true;
+        Storage.save(this.data);
+        Utils.showToast('¡Bienvenida! Creá tu primer objetivo', 'success');
+        this.render();
+      },
+      
+      // ========================================
+      // RENDER PRINCIPAL
+      // ========================================
+      render() {
+        const app = document.getElementById('app');
+        
+        let content = '';
+        
+        switch(this.currentView) {
+          case 'home':
+            content = this.renderHome();
+            break;
+          case 'progress':
+            content = this.renderProgress();
+            break;
+          case 'add':
+            content = this.renderAddGoal();
+            break;
+          case 'edit':
+            content = this.renderEditGoal();
+            break;
+          default:
+            content = this.renderHome();
+        }
+        
+        app.innerHTML = content + this.renderBottomNav();
+      },
+      
+      // ========================================
+      // HOME VIEW
+      // ========================================
+      renderHome() {
+        const activeGoals = this.data.goals.filter(g => !g.completed);
+        
+        if (activeGoals.length === 0) {
+          return `
+            <div class="top-brand-bar">
+              <div>
+                <div class="top-brand-name">En marcha</div>
+                <div class="top-brand-by">by <span>Hábitos Positivos</span></div>
+              </div>
+            </div>
+            
+            <div class="container">
+              <div class="brand-header">
+                <div class="brand-logo">Hábitos Positivos</div>
+                <div class="brand-tagline">Tu progreso, todos los días</div>
+              </div>
+              
+              <div class="empty-state">
+                <div class="empty-icon">🌱</div>
+                <h2>Orden que trae calma</h2>
+                <p>Comenzá con pequeños pasos hacia tus objetivos. La constancia genera cambio.</p>
+                
+                <button class="btn btn-primary btn-full" onclick="App.showAddGoal()" style="max-width: 280px; margin: 32px auto 0;">
+                  Crear mi primer objetivo
+                </button>
+              </div>
+            </div>
+          `;
+        }
+        
+        let goalsHtml = activeGoals.map(goal => {
+          const progress = Utils.calculateProgress(goal);
+          const completedCount = goal.subtasks ? goal.subtasks.filter(t => t.completed).length : 0;
+          const totalCount = goal.subtasks ? goal.subtasks.length : 0;
+          
+          return `
+            <div class="card">
+              <h3 class="mb-2">${goal.title}</h3>
+              
+              ${goal.subtasks && goal.subtasks.length > 0 ? `
+                <div class="progress-bar-container">
+                  <div class="progress-info">
+                    <span class="progress-text">${completedCount} de ${totalCount} pasos</span>
+                    <span class="progress-percentage">${progress}%</span>
+                  </div>
+                  <div class="progress-bar">
+                    <div class="progress-fill" style="width: ${progress}%"></div>
+                  </div>
+                  <p class="caption mt-2">${Utils.getMotivationalMessage(progress)}</p>
+                </div>
+                
+                <div style="margin-top: 16px;">
+                  ${goal.subtasks.map(task => `
+                    <div class="task-item ${task.completed ? 'completed' : ''}" 
+                         onclick="App.handleTaskClick('${goal.id}', '${task.id}')">
+                      <div class="task-checkbox ${task.completed ? 'checked' : ''}"></div>
+                      <div class="task-title">${task.title}</div>
+                      ${task.estimatedMinutes ? `
+                        <div class="task-timer ${task.completed ? 'completed' : ''}">
+                          ⏱️ ${task.actualMinutes || task.estimatedMinutes} min
+                        </div>
+                      ` : ''}
+                    </div>
+                  `).join('')}
+                </div>
+                
+                <button class="btn btn-ghost btn-full mt-2" onclick="App.editGoal('${goal.id}')">
+                  Agregar más pasos
+                </button>
+              ` : `
+                <p class="caption mb-3">Dividí este objetivo en pasos pequeños y alcanzables</p>
+                <button class="btn btn-secondary btn-full" onclick="App.editGoal('${goal.id}')">
+                  Dividir en pasos
+                </button>
+              `}
+            </div>
+          `;
+        }).join('');
+        
+        return `
+          <div class="top-brand-bar">
+            <div>
+              <div class="top-brand-name">En marcha</div>
+              <div class="top-brand-by">by <span>Hábitos Positivos</span></div>
+            </div>
+          </div>
+          
+          <div class="container">
+            <div class="brand-header">
+              <div class="brand-logo">Mis Objetivos</div>
+              <div class="brand-tagline">Avance sostenido</div>
+            </div>
+            ${goalsHtml}
+          </div>
+        `;
+      },
+      
+      // ========================================
+      // PROGRESS VIEW
+      // ========================================
+      renderProgress() {
+        const completedGoals = this.data.goals.filter(g => g.completed);
+        
+        return `
+          <div class="top-brand-bar">
+            <div>
+              <div class="top-brand-name">En marcha</div>
+              <div class="top-brand-by">by <span>Hábitos Positivos</span></div>
+            </div>
+          </div>
+          
+          <div class="container">
+            <div class="brand-header">
+              <div class="brand-logo">Tu Progreso</div>
+              <div class="brand-tagline">Celebrá tus logros</div>
+            </div>
+            
+            <div class="stats-grid">
+              <div class="stat-card">
+                <div class="stat-value">${this.data.stats.goalsCompleted}</div>
+                <div class="stat-label">Objetivos</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-value">${this.data.stats.tasksCompleted}</div>
+                <div class="stat-label">Pasos</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-value">${this.data.stats.streakDays}</div>
+                <div class="stat-label">Días</div>
+              </div>
+            </div>
+            
+            ${completedGoals.length > 0 ? `
+              <h2 class="mt-3">Objetivos Completados</h2>
+              ${completedGoals.map(goal => `
+                <div class="completed-goal-card">
+                  <div class="completed-icon">✅</div>
+                  <div class="completed-content">
+                    <h3>${goal.title}</h3>
+                    <p class="caption">${goal.subtasks ? goal.subtasks.length : 0} pasos completados</p>
+                  </div>
+                </div>
+              `).join('')}
+            ` : `
+              <div class="empty-state" style="padding: 40px 20px;">
+                <div class="empty-icon" style="font-size: 60px;">📊</div>
+                <h2 style="font-size: 1.5rem;">Empezá tu camino</h2>
+                <p>Completá tus primeros pasos para ver tu progreso aquí</p>
+              </div>
+            `}
+          </div>
+        `;
+      },
+      
+      // ========================================
+      // TIME SELECTOR
+      // ========================================
+      selectTime(button, minutes) {
+        // Deseleccionar todos
+        document.querySelectorAll('.time-btn').forEach(btn => {
+          btn.classList.remove('selected');
+        });
+        // Seleccionar el clickeado
+        button.classList.add('selected');
+      },
+      
+      // ========================================
+      // ADD GOAL
+      // ========================================
+      showAddGoal() {
+        this.currentView = 'add';
+        this.render();
+      },
+      
+      renderAddGoal() {
+        return `
+          <div class="top-brand-bar">
+            <div>
+              <div class="top-brand-name">En marcha</div>
+              <div class="top-brand-by">by <span>Hábitos Positivos</span></div>
+            </div>
+          </div>
+          
+          <div class="container">
+            <div class="brand-header">
+              <div class="brand-logo">Nuevo Objetivo</div>
+              <div class="brand-tagline">Define tu intención</div>
+            </div>
+            
+            <form onsubmit="App.saveNewGoal(event)">
+              <div class="input-group">
+                <label class="input-label">¿Qué querés lograr?</label>
+                <input 
+                  type="text" 
+                  class="input" 
+                  id="goalTitle"
+                  placeholder="Ej: Organizar mi espacio de trabajo"
+                  required
+                  autofocus
+                />
+              </div>
+              
+              <div class="input-group">
+                <label class="input-label">¿Por qué es importante? (opcional)</label>
+                <textarea 
+                  class="input textarea" 
+                  id="goalDescription"
+                  placeholder="Esto me ayudará a recordar mi motivación"
+                ></textarea>
+              </div>
+              
+              <button type="submit" class="btn btn-primary btn-full">
+                Crear objetivo
+              </button>
+              
+              <button type="button" class="btn btn-ghost btn-full mt-2" onclick="App.navigate('home')">
+                Cancelar
+              </button>
+            </form>
+          </div>
+        `;
+      },
+      
+      saveNewGoal(event) {
+        event.preventDefault();
+        
+        const title = document.getElementById('goalTitle').value.trim();
+        const description = document.getElementById('goalDescription').value.trim();
+        
+        if (!title) {
+          Utils.showToast('Por favor escribí un objetivo', 'error');
+          return;
+        }
+        
+        const newGoal = {
+          id: Utils.generateId(),
+          title,
+          description,
+          subtasks: [],
+          completed: false,
+          createdAt: new Date().toISOString()
+        };
+        
+        this.data.goals.push(newGoal);
+        Storage.save(this.data);
+        
+        Utils.showToast('Objetivo creado', 'success');
+        
+        setTimeout(() => {
+          this.editGoal(newGoal.id);
+        }, 800);
+      },
+      
+      // ========================================
+      // EDIT GOAL
+      // ========================================
+      editGoal(goalId) {
+        this.editingGoalId = goalId;
+        this.currentView = 'edit';
+        this.render();
+      },
+      
+      renderEditGoal() {
+        const goal = this.data.goals.find(g => g.id === this.editingGoalId);
+        
+        if (!goal) {
+          this.navigate('home');
+          return '';
+        }
+        
+        return `
+          <div class="top-brand-bar">
+            <div>
+              <div class="top-brand-name">En marcha</div>
+              <div class="top-brand-by">by <span>Hábitos Positivos</span></div>
+            </div>
+          </div>
+          
+          <div class="container">
+            <div class="brand-header">
+              <div class="brand-logo">Dividir en Pasos</div>
+              <div class="brand-tagline">Plan simple</div>
+            </div>
+            
+            <div class="card card-highlight mb-3">
+              <h3 style="margin-bottom: 8px;">${goal.title}</h3>
+              <p class="caption">Dividilo en acciones pequeñas y manejables</p>
+            </div>
+            
+            <form onsubmit="App.addSubtask(event)" class="mb-3">
+              <div class="input-group">
+                <input 
+                  type="text" 
+                  class="input" 
+                  id="subtaskTitle"
+                  placeholder="Ej: Ordenar el escritorio"
+                  autofocus
+                />
+              </div>
+              
+              <label class="input-label">¿Cuánto tiempo te llevará?</label>
+              <div class="time-selector mb-2">
+                <button type="button" class="time-btn" data-minutes="2" onclick="App.selectTime(this, 2)">2 min</button>
+                <button type="button" class="time-btn" data-minutes="5" onclick="App.selectTime(this, 5)">5 min</button>
+                <button type="button" class="time-btn selected" data-minutes="10" onclick="App.selectTime(this, 10)">10 min</button>
+                <button type="button" class="time-btn" data-minutes="15" onclick="App.selectTime(this, 15)">15 min</button>
+                <button type="button" class="time-btn" data-minutes="20" onclick="App.selectTime(this, 20)">20 min</button>
+              </div>
+              
+              <button type="submit" class="btn btn-primary btn-full">
+                Agregar paso
+              </button>
+            </form>
+            
+            ${goal.subtasks && goal.subtasks.length > 0 ? `
+              <div class="card">
+                <h3 class="mb-2">Pasos (${goal.subtasks.length})</h3>
+                ${goal.subtasks.map((task, index) => `
+                  <div class="task-item">
+                    <div class="task-checkbox"></div>
+                    <div style="flex: 1;">
+                      <div class="task-title">${task.title}</div>
+                      ${task.estimatedMinutes ? `<div class="caption" style="margin-top: 4px;">⏱️ ${task.estimatedMinutes} minutos estimados</div>` : ''}
+                    </div>
+                    <button 
+                      class="btn btn-ghost btn-icon-only" 
+                      onclick="App.removeSubtask('${task.id}')"
+                      style="min-height: 40px; padding: 8px; color: var(--text-muted);"
+                    >
+                      🗑️
+                    </button>
+                  </div>
+                `).join('')}
+              </div>
+            ` : `
+              <div class="empty-state" style="padding: 40px 20px;">
+                <div class="empty-icon" style="font-size: 60px;">📝</div>
+                <h2 style="font-size: 1.25rem;">Agregá tus pasos</h2>
+                <p style="font-size: 1rem;">Cada paso te acerca a tu objetivo</p>
+              </div>
+            `}
+            
+            ${goal.subtasks && goal.subtasks.length > 0 ? `
+              <button class="btn btn-secondary btn-full mt-3" onclick="App.navigate('home')">
+                Guardar y volver
+              </button>
+            ` : `
+              <button class="btn btn-ghost btn-full mt-2" onclick="App.navigate('home')">
+                Volver
+              </button>
+            `}
+            
+            <button class="btn btn-ghost btn-full mt-2" onclick="App.deleteGoal('${goal.id}')" style="color: #a85b52;">
+              Eliminar objetivo
+            </button>
+          </div>
+        `;
+      },
+      
+      addSubtask(event) {
+        event.preventDefault();
+        
+        const title = document.getElementById('subtaskTitle').value.trim();
+        
+        if (!title) {
+          Utils.showToast('Escribí un paso primero', 'error');
+          return;
+        }
+        
+        const goal = this.data.goals.find(g => g.id === this.editingGoalId);
+        
+        if (!goal) return;
+        
+        if (!goal.subtasks) {
+          goal.subtasks = [];
+        }
+        
+        // Obtener tiempo seleccionado
+        const selectedTimeBtn = document.querySelector('.time-btn.selected');
+        const estimatedMinutes = selectedTimeBtn ? parseInt(selectedTimeBtn.dataset.minutes) : 10;
+        
+        goal.subtasks.push({
+          id: Utils.generateId(),
+          title,
+          completed: false,
+          estimatedMinutes: estimatedMinutes,
+          actualMinutes: null,
+          createdAt: new Date().toISOString()
+        });
+        
+        Storage.save(this.data);
+        Utils.showToast('Paso agregado', 'success');
+        
+        document.getElementById('subtaskTitle').value = '';
+        document.getElementById('subtaskTitle').focus();
+        
+        this.render();
+      },
+      
+      removeSubtask(subtaskId) {
+        const goal = this.data.goals.find(g => g.id === this.editingGoalId);
+        
+        if (!goal) return;
+        
+        goal.subtasks = goal.subtasks.filter(t => t.id !== subtaskId);
+        Storage.save(this.data);
+        Utils.showToast('Paso eliminado', 'success');
+        
+        this.render();
+      },
+      
+      deleteGoal(goalId) {
+        if (!confirm('¿Estás segura de eliminar este objetivo?')) {
+          return;
+        }
+        
+        this.data.goals = this.data.goals.filter(g => g.id !== goalId);
+        Storage.save(this.data);
+        Utils.showToast('Objetivo eliminado', 'success');
+        
+        this.navigate('home');
+      },
+      
+      // ========================================
+      // TASK CLICK HANDLER
+      // ========================================
+      handleTaskClick(goalId, taskId) {
+        const goal = this.data.goals.find(g => g.id === goalId);
+        if (!goal || !goal.subtasks) return;
+        
+        const task = goal.subtasks.find(t => t.id === taskId);
+        if (!task) return;
+        
+        // Si ya está completada, des-marcar
+        if (task.completed) {
+          task.completed = false;
+          task.actualMinutes = null;
+          Storage.save(this.data);
+          this.render();
+          return;
+        }
+        
+        // Si no está completada, mostrar selector de tiempo
+        this.showTimeSelector(goalId, taskId);
+      },
+      
+      // ========================================
+      // TIME SELECTOR MODAL
+      // ========================================
+      showTimeSelector(goalId, taskId) {
+        const goal = this.data.goals.find(g => g.id === goalId);
+        if (!goal) return;
+        
+        const task = goal.subtasks.find(t => t.id === taskId);
+        if (!task) return;
+        
+        const modal = document.getElementById('modalContent');
+        const overlay = document.getElementById('modalOverlay');
+        
+        // Usar tiempo estimado como sugerencia o 10 min por defecto
+        const suggestedTime = task.estimatedMinutes || 10;
+        
+        modal.innerHTML = `
+          <div class="timer-modal">
+            <h3>¿Cuánto tiempo le dedicarás?</h3>
+            <div class="timer-task-name">${task.title}</div>
+            
+            <div class="time-selection-grid">
+              <button class="time-option ${suggestedTime === 2 ? 'selected' : ''}" onclick="App.selectTimeOption(this, 2)">
+                <span class="time-option-number">2</span>
+                <span class="time-option-label">minutos</span>
+              </button>
+              <button class="time-option ${suggestedTime === 5 ? 'selected' : ''}" onclick="App.selectTimeOption(this, 5)">
+                <span class="time-option-number">5</span>
+                <span class="time-option-label">minutos</span>
+              </button>
+              <button class="time-option ${suggestedTime === 10 ? 'selected' : ''}" onclick="App.selectTimeOption(this, 10)">
+                <span class="time-option-number">10</span>
+                <span class="time-option-label">minutos</span>
+              </button>
+              <button class="time-option ${suggestedTime === 15 ? 'selected' : ''}" onclick="App.selectTimeOption(this, 15)">
+                <span class="time-option-number">15</span>
+                <span class="time-option-label">minutos</span>
+              </button>
+              <button class="time-option ${suggestedTime === 20 ? 'selected' : ''}" onclick="App.selectTimeOption(this, 20)">
+                <span class="time-option-number">20</span>
+                <span class="time-option-label">minutos</span>
+              </button>
+              <button class="time-option ${suggestedTime === 30 ? 'selected' : ''}" onclick="App.selectTimeOption(this, 30)">
+                <span class="time-option-number">30</span>
+                <span class="time-option-label">minutos</span>
+              </button>
+            </div>
+            
+            <button class="btn btn-primary btn-full" onclick="App.startTimerWithSelectedTime('${goalId}', '${taskId}')">
+              Empezar esta tarea
+            </button>
+            
+            <button class="btn btn-ghost btn-full mt-2" onclick="App.closeModal()">
+              Cancelar
+            </button>
+          </div>
+        `;
+        
+        overlay.classList.add('active');
+      },
+      
+      selectTimeOption(button, minutes) {
+        // Deseleccionar todos
+        document.querySelectorAll('.time-option').forEach(btn => {
+          btn.classList.remove('selected');
+        });
+        // Seleccionar el clickeado
+        button.classList.add('selected');
+        
+        // Guardar tiempo seleccionado temporalmente
+        this.selectedTimeMinutes = minutes;
+      },
+      
+      startTimerWithSelectedTime(goalId, taskId) {
+        // Obtener tiempo seleccionado
+        const selectedBtn = document.querySelector('.time-option.selected');
+        const minutes = selectedBtn ? parseInt(selectedBtn.querySelector('.time-option-number').textContent) : 10;
+        
+        // Iniciar timer con ese tiempo
+        this.startTaskTimer(goalId, taskId, minutes);
+      },
+      
+      // ========================================
+      // TIMER SYSTEM
+      // ========================================
+      startTaskTimer(goalId, taskId, minutes) {
+        const goal = this.data.goals.find(g => g.id === goalId);
+        if (!goal) return;
+        
+        const task = goal.subtasks.find(t => t.id === taskId);
+        if (!task) return;
+        
+        this.currentTimerTask = { goalId, taskId, task };
+        this.activeTimer = minutes * 60; // convertir a segundos
+        this.totalTimerSeconds = this.activeTimer; // guardar para calcular progreso
+        this.timerPaused = false;
+        
+        this.showTimerModal();
+        this.runTimer();
+      },
+      
+      showTimerModal() {
+        const modal = document.getElementById('modalContent');
+        const overlay = document.getElementById('modalOverlay');
+        
+        const task = this.currentTimerTask.task;
+        const minutes = Math.floor(this.activeTimer / 60);
+        
+        modal.innerHTML = `
+          <div class="timer-modal">
+            <h3>Enfocate en esta tarea</h3>
+            <div class="timer-task-name">${task.title}</div>
+            <p class="timer-subtitle">Tiempo configurado: ${minutes} minuto${minutes !== 1 ? 's' : ''}</p>
+            
+            <div class="timer-display" id="timerDisplay">${Utils.formatTime(this.activeTimer)}</div>
+            
+            <div class="timer-controls">
+              <button class="btn btn-secondary" id="pauseBtn" onclick="App.togglePauseTimer()">
+                ⏸️ Pausar
+              </button>
+              <button class="btn btn-primary" onclick="App.completeTaskNow()">
+                ✓ Completar
+              </button>
+            </div>
+            
+            <button class="btn btn-ghost btn-full mt-3" onclick="App.cancelTimer()">
+              Cancelar
+            </button>
+          </div>
+        `;
+        
+        overlay.classList.add('active');
+      },
+      
+      runTimer() {
+        const display = document.getElementById('timerDisplay');
+        
+        if (this.timerInterval) {
+          clearInterval(this.timerInterval);
+        }
+        
+        this.timerInterval = setInterval(() => {
+          if (!this.timerPaused) {
+            this.activeTimer--;
+            
+            if (display) {
+              display.textContent = Utils.formatTime(this.activeTimer);
+              
+              // Agregar warning en últimos 10 segundos
+              if (this.activeTimer <= 10 && this.activeTimer > 0) {
+                display.classList.add('warning');
+              }
+            }
+            
+            if (this.activeTimer <= 0) {
+              this.timerComplete();
+            }
+          }
+        }, 1000);
+      },
+      
+      togglePauseTimer() {
+        this.timerPaused = !this.timerPaused;
+        
+        const pauseBtn = document.getElementById('pauseBtn');
+        if (pauseBtn) {
+          if (this.timerPaused) {
+            pauseBtn.innerHTML = '▶️ Reanudar';
+            Utils.showToast('Timer en pausa', 'success');
+          } else {
+            pauseBtn.innerHTML = '⏸️ Pausar';
+            Utils.showToast('Timer reanudado', 'success');
+          }
+        }
+      },
+      
+      timerComplete() {
+        clearInterval(this.timerInterval);
+        
+        // Reproducir alarma
+        playAlarmSound();
+        
+        Utils.showToast('¡Tiempo completado! ⏰', 'success');
+        
+        // Auto-completar la tarea después de 2 segundos
+        setTimeout(() => {
+          this.completeTaskNow();
+        }, 2000);
+      },
+      
+      completeTaskNow() {
+        if (this.timerInterval) {
+          clearInterval(this.timerInterval);
+        }
+        
+        const { goalId, taskId, task } = this.currentTimerTask;
+        const goal = this.data.goals.find(g => g.id === goalId);
+        
+        if (!goal) return;
+        
+        const taskToComplete = goal.subtasks.find(t => t.id === taskId);
+        if (!taskToComplete) return;
+        
+        // Calcular tiempo real usado
+        const timeUsed = this.totalTimerSeconds - this.activeTimer;
+        const actualMinutes = Math.ceil(timeUsed / 60);
+        
+        taskToComplete.completed = true;
+        taskToComplete.actualMinutes = actualMinutes;
+        taskToComplete.completedAt = new Date().toISOString();
+        
+        this.data.stats.tasksCompleted++;
+        this.data.stats.totalTimeSpent += actualMinutes;
+        
+        Storage.save(this.data);
+        
+        // Confetti y celebración
+        Utils.vibrate(50);
+        
+        const messages = [
+          "Excelente avance ✨",
+          "Paso completado 🎯",
+          "Seguí así 💪",
+          "Bien hecho 👏"
+        ];
+        Utils.showToast(messages[Math.floor(Math.random() * messages.length)]);
+        
+        // Crear confetti
+        setTimeout(() => {
+          Utils.createConfetti(window.innerWidth / 2, window.innerHeight / 3);
+        }, 100);
+        
+        // Verificar si completó todo el objetivo
+        const allCompleted = goal.subtasks.every(t => t.completed);
+        if (allCompleted) {
+          setTimeout(() => {
+            this.completeGoal(goalId);
+          }, 1000);
+        }
+        
+        this.closeModal();
+        this.render();
+      },
+      
+      cancelTimer() {
+        if (this.timerInterval) {
+          clearInterval(this.timerInterval);
+        }
+        this.activeTimer = null;
+        this.timerPaused = false;
+        this.currentTimerTask = null;
+        this.closeModal();
+      },
+      
+      // ========================================
+      // TOGGLE TASK (legacy, ahora solo para completados)
+      // ========================================
+      toggleTask(goalId, taskId) {
+        // Este método ahora solo se usa como fallback
+        // El flujo principal es handleTaskClick -> timer -> completeTask
+        const goal = this.data.goals.find(g => g.id === goalId);
+        
+        if (!goal || !goal.subtasks) return;
+        
+        const task = goal.subtasks.find(t => t.id === taskId);
+        
+        if (!task) return;
+        
+        task.completed = !task.completed;
+        
+        Storage.save(this.data);
+        this.render();
+      },
+      
+      completeGoal(goalId) {
+        const goal = this.data.goals.find(g => g.id === goalId);
+        
+        if (!goal) return;
+        
+        goal.completed = true;
+        goal.completedAt = new Date().toISOString();
+        
+        this.data.stats.goalsCompleted++;
+        
+        Storage.save(this.data);
+        
+        setTimeout(() => {
+          Utils.showToast(`¡Completaste "${goal.title}"! Celebrá tu logro`, 'success');
+          Utils.vibrate([100, 50, 100]);
+        }, 500);
+      },
+      
+      // ========================================
+      // NAVIGATION
+      // ========================================
+      navigate(view) {
+        this.currentView = view;
+        this.render();
+        window.scrollTo(0, 0);
+      },
+      
+      renderBottomNav() {
+        return `
+          <nav class="bottom-nav">
+            <button class="nav-btn ${this.currentView === 'home' ? 'active' : ''}" onclick="App.navigate('home')">
+              <span class="nav-icon">🎯</span>
+              <span class="nav-label">Objetivos</span>
+            </button>
+            
+            <button class="nav-btn ${this.currentView === 'progress' ? 'active' : ''}" onclick="App.navigate('progress')">
+              <span class="nav-icon">📊</span>
+              <span class="nav-label">Progreso</span>
+            </button>
+            
+            <button class="nav-btn-add" onclick="App.showAddGoal()">
+              <span>➕</span>
+            </button>
+            
+            <button class="nav-btn" onclick="App.generatePDF()">
+              <span class="nav-icon">📄</span>
+              <span class="nav-label">PDF</span>
+            </button>
+            
+            <button class="nav-btn" onclick="App.showHelp()">
+              <span class="nav-icon">❓</span>
+              <span class="nav-label">Ayuda</span>
+            </button>
+          </nav>
+        `;
+      },
+      
+      // ========================================
+      // PDF EXPORT
+      // ========================================
+      generatePDF() {
+        if (!window.jspdf) {
+          Utils.showToast('Error al cargar generador de PDF', 'error');
+          return;
+        }
+        
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF();
+        
+        // Header
+        doc.setFont("times", "bold");
+        doc.setTextColor(109, 72, 62); // Cobre Profundo
+        doc.setFontSize(24);
+        doc.text("Hábitos Positivos", 20, 20);
+        
+        doc.setFont("times", "normal");
+        doc.setFontSize(12);
+        doc.setTextColor(107, 100, 97); // Gris cálido
+        doc.text("Reporte de Objetivos y Progreso", 20, 30);
+        
+        // Línea separadora
+        doc.setDrawColor(231, 225, 223);
+        doc.line(20, 35, 190, 35);
+        
+        let y = 50;
+        
+        // Stats generales
+        doc.setTextColor(0);
+        doc.setFontSize(14);
+        doc.setFont("times", "bold");
+        doc.text("Resumen General", 20, y);
+        
+        y += 10;
+        doc.setFontSize(11);
+        doc.setFont("times", "normal");
+        doc.text(`Objetivos completados: ${this.data.stats.goalsCompleted}`, 25, y);
+        y += 7;
+        doc.text(`Pasos completados: ${this.data.stats.tasksCompleted}`, 25, y);
+        y += 7;
+        doc.text(`Tiempo total invertido: ${this.data.stats.totalTimeSpent || 0} minutos`, 25, y);
+        
+        y += 15;
+        
+        // Objetivos activos
+        const activeGoals = this.data.goals.filter(g => !g.completed);
+        
+        if (activeGoals.length > 0) {
+          doc.setFontSize(14);
+          doc.setFont("times", "bold");
+          doc.setTextColor(109, 72, 62);
+          doc.text("Objetivos Activos", 20, y);
+          y += 10;
+          
+          activeGoals.forEach(goal => {
+            // Verificar si necesitamos nueva página
+            if (y > 270) {
+              doc.addPage();
+              y = 20;
+            }
+            
+            doc.setFontSize(12);
+            doc.setFont("times", "bold");
+            doc.setTextColor(0);
+            doc.text(`• ${goal.title}`, 25, y);
+            y += 7;
+            
+            if (goal.subtasks && goal.subtasks.length > 0) {
+              doc.setFont("times", "normal");
+              doc.setFontSize(10);
+              
+              goal.subtasks.forEach(task => {
+                if (y > 270) {
+                  doc.addPage();
+                  y = 20;
+                }
+                
+                const status = task.completed ? '✓' : '○';
+                const timeInfo = task.estimatedMinutes 
+                  ? ` (${task.actualMinutes || task.estimatedMinutes} min)`
+                  : '';
+                  
+                doc.setTextColor(107, 100, 97);
+                doc.text(`  ${status} ${task.title}${timeInfo}`, 30, y);
+                y += 6;
+              });
+            }
+            
+            y += 5;
+          });
+        }
+        
+        // Objetivos completados
+        const completedGoals = this.data.goals.filter(g => g.completed);
+        
+        if (completedGoals.length > 0) {
+          if (y > 250) {
+            doc.addPage();
+            y = 20;
+          }
+          
+          y += 10;
+          doc.setFontSize(14);
+          doc.setFont("times", "bold");
+          doc.setTextColor(109, 72, 62);
+          doc.text("Objetivos Completados", 20, y);
+          y += 10;
+          
+          completedGoals.forEach(goal => {
+            if (y > 270) {
+              doc.addPage();
+              y = 20;
+            }
+            
+            doc.setFontSize(12);
+            doc.setFont("times", "bold");
+            doc.setTextColor(0);
+            doc.text(`✓ ${goal.title}`, 25, y);
+            y += 7;
+            
+            if (goal.subtasks && goal.subtasks.length > 0) {
+              doc.setFont("times", "normal");
+              doc.setFontSize(10);
+              
+              const totalTime = goal.subtasks.reduce((sum, t) => sum + (t.actualMinutes || 0), 0);
+              doc.setTextColor(107, 100, 97);
+              doc.text(`  ${goal.subtasks.length} pasos - ${totalTime} minutos totales`, 30, y);
+              y += 6;
+              
+              goal.subtasks.forEach(task => {
+                if (y > 270) {
+                  doc.addPage();
+                  y = 20;
+                }
+                
+                const timeInfo = task.actualMinutes ? ` (${task.actualMinutes} min)` : '';
+                doc.text(`    • ${task.title}${timeInfo}`, 35, y);
+                y += 5;
+              });
+            }
+            
+            y += 5;
+          });
+        }
+        
+        // Footer
+        const pageCount = doc.internal.getNumberOfPages();
+        for (let i = 1; i <= pageCount; i++) {
+          doc.setPage(i);
+          doc.setFontSize(9);
+          doc.setTextColor(150);
+          doc.text(
+            `Generado el ${new Date().toLocaleDateString('es-AR')} - Página ${i} de ${pageCount}`,
+            20,
+            285
+          );
+        }
+        
+        // Descargar
+        const fileName = `Habitos_Positivos_${new Date().toISOString().split('T')[0]}.pdf`;
+        doc.save(fileName);
+        
+        Utils.showToast('PDF generado correctamente', 'success');
+      },
+      
+      // ========================================
+      // SETTINGS & HELP
+      // ========================================
+      showSettings() {
+        const modal = document.getElementById('modalContent');
+        const overlay = document.getElementById('modalOverlay');
+        
+        modal.innerHTML = `
+          <h3>Ajustes</h3>
+          <p class="mb-3">Personalizá tu experiencia</p>
+          
+          <button class="btn btn-secondary btn-full mb-2" onclick="App.resetOnboarding()">
+            Ver tutorial nuevamente
+          </button>
+          
+          <button class="btn btn-ghost btn-full mb-2" onclick="App.exportData()">
+            Exportar mis datos
+          </button>
+          
+          <button class="btn btn-ghost btn-full" onclick="App.closeModal()">
+            Cerrar
+          </button>
+        `;
+        
+        overlay.classList.add('active');
+      },
+      
+      showHelp() {
+        const modal = document.getElementById('modalContent');
+        const overlay = document.getElementById('modalOverlay');
+        
+        modal.innerHTML = `
+          <h3>¿Cómo usar la app?</h3>
+          
+          <div class="mb-3">
+            <h4 style="font-size: 1rem; margin-bottom: 8px; font-family: var(--font-body); font-weight: 600;">1. Creá un objetivo</h4>
+            <p style="font-size: 0.9375rem;">Tocá el botón ➕ y escribí lo que querés lograr</p>
+          </div>
+          
+          <div class="mb-3">
+            <h4 style="font-size: 1rem; margin-bottom: 8px; font-family: var(--font-body); font-weight: 600;">2. Dividilo en pasos</h4>
+            <p style="font-size: 0.9375rem;">Descomponé tu objetivo en acciones pequeñas</p>
+          </div>
+          
+          <div class="mb-3">
+            <h4 style="font-size: 1rem; margin-bottom: 8px; font-family: var(--font-body); font-weight: 600;">3. Avanzá de a uno</h4>
+            <p style="font-size: 0.9375rem;">Marcá cada paso cuando lo completes. La constancia genera cambio.</p>
+          </div>
+          
+          <button class="btn btn-primary btn-full" onclick="App.closeModal()">
+            Entendido
+          </button>
+        `;
+        
+        overlay.classList.add('active');
+      },
+      
+      closeModal() {
+        document.getElementById('modalOverlay').classList.remove('active');
+      },
+      
+      resetOnboarding() {
+        this.data.onboarded = false;
+        Storage.save(this.data);
+        this.closeModal();
+        this.renderOnboarding(0);
+      },
+      
+      exportData() {
+        const dataStr = JSON.stringify(this.data, null, 2);
+        const dataBlob = new Blob([dataStr], { type: 'application/json' });
+        const url = URL.createObjectURL(dataBlob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'habitos-positivos-backup.json';
+        link.click();
+        
+        Utils.showToast('Datos exportados correctamente', 'success');
+        this.closeModal();
+      }
+    };
+
+    // ========================================
+    // INIT
+    // ========================================
+    document.addEventListener('DOMContentLoaded', () => {
+      App.init();
+    });
+  </script>
+</body>
+</html>
